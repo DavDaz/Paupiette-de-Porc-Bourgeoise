@@ -1,0 +1,24 @@
+# Local agent and tooling metadata
+.atl/
+.codegraph/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Build and dependency outputs
+node_modules/
+dist/
+build/
+coverage/
