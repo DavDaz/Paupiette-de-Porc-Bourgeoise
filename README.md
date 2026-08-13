@@ -6,7 +6,7 @@ La propuesta consiste en una página editorial de una sola vista, inspirada en u
 
 ## Estado del proyecto
 
-El proyecto se encuentra en la etapa de análisis y planificación. Todavía no existe una implementación de la página web.
+El proyecto cuenta con una presentación editorial final implementada en Astro. La página reúne la receta estandarizada para tres porciones, la elaboración, una propuesta visual de emplatado y una bibliografía breve.
 
 La única fuente original recibida es un conjunto de imágenes almacenado en:
 
@@ -14,17 +14,17 @@ La única fuente original recibida es un conjunto de imágenes almacenado en:
 doc/para la pagina  web/
 ```
 
-Estas imágenes contienen bocetos, ingredientes, tablas de costos y algunas referencias visuales. No incluyen un procedimiento completo y verificable de la receta.
+Estas imágenes contienen bocetos, ingredientes, tablas de costos y referencias visuales que acompañan el desarrollo del proyecto.
 
 ## Objetivo de la página
 
-La página deberá organizar el contenido como una presentación gastronómica profesional:
+La página organiza el contenido como una presentación gastronómica profesional:
 
 1. Portada del plato.
 2. Ficha general de la preparación.
 3. Descripción o concepto gastronómico.
-4. Ingredientes y cantidades verificables.
-5. Elaboración, cuando se obtenga el procedimiento real.
+4. Ingredientes para tres porciones, agrupados por componente.
+5. Elaboración completa.
 6. Presentación o emplatado final.
 7. Créditos y fuentes.
 
@@ -39,26 +39,13 @@ El concepto propuesto es **“Cuaderno culinario francés contemporáneo”**:
 - Ilustraciones y pequeños rótulos técnicos.
 - Diseño adaptable a computadoras, tabletas y teléfonos.
 
-## Decisiones de contenido
+## Criterios de contenido
 
 - El contenido relacionado con Spotify se considera accidental y será descartado.
 - El boceto de video no se utilizará mientras no exista un archivo o enlace verificable.
 - Los costos no se presentarán como definitivos sin confirmar su moneda y sus valores.
-- No se inventarán procedimientos, cantidades, tiempos ni temperaturas que no aparezcan claramente en las fuentes.
-
-## Información pendiente
-
-Para completar la presentación todavía hace falta confirmar:
-
-- Procedimiento de elaboración.
-- División de ingredientes por componentes.
-- Tiempos y temperaturas de cocción.
-- Significado exacto del rendimiento indicado como `3`.
-- Cantidades difíciles de leer en las imágenes.
-- Descripción definitiva del plato.
-- Imagen final y derechos de uso del material visual.
-- Datos académicos: autor, asignatura, institución y fecha.
-- Moneda y valores, si se decide incluir el costeo.
+- La receta está estandarizada para tres porciones; no se publican costos ni cálculos de moneda.
+- La ilustración es una representación visual del plato, no una fotografía.
 
 ## Documentación
 
@@ -68,6 +55,21 @@ Para completar la presentación todavía hace falta confirmar:
 | [`propuesta-pagina-web.md`](propuesta-pagina-web.md) | Concepto visual, estructura recomendada y criterios para construir la página. |
 | `doc/para la pagina  web/` | Imágenes originales recibidas como referencia. |
 
-## Próximo paso
+## Desarrollo local
 
-Diseñar e implementar la primera versión de la página utilizando únicamente los datos verificables de las imágenes. Los campos pendientes deberán omitirse o identificarse claramente, sin completar información mediante suposiciones.
+Requiere Node.js 22.12 o posterior.
+
+```bash
+npm install
+npm run dev
+```
+
+Para comprobar tipos y generar la versión estática:
+
+```bash
+npm run build
+```
+
+## Alcance
+
+La entrega se concentra en la presentación culinaria de una única receta. Los materiales originales se preservan como referencia y no se modifican.

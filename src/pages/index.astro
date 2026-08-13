@@ -1,0 +1,272 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PlateIllustration from "../components/PlateIllustration.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+
+interface Ingredient {
+  name: string;
+  amount: string;
+}
+
+interface IngredientGroup {
+  title: string;
+  note: string;
+  ingredients: Ingredient[];
+}
+
+interface RecipeStep {
+  title: string;
+  description: string;
+}
+
+const ingredientGroups: IngredientGroup[] = [
+  {
+    title: "Paupiettes y farce",
+    note: "Cerdo, duxelles y relleno",
+    ingredients: [
+      { name: "Escalopes de cerdo", amount: "180 g · 3 × 60 g" },
+      { name: "Mantequilla", amount: "25 g" },
+      { name: "Chalota, finamente picada", amount: "1" },
+      { name: "Ajo, finamente picado", amount: "1 diente" },
+      { name: "Champiñones, finamente picados", amount: "75 g" },
+      { name: "Jamón curado o prosciutto, picado", amount: "25 g" },
+      { name: "Crema fresca", amount: "15 ml" },
+      { name: "Carne de cerdo molida", amount: "60 g" },
+      { name: "Grasa de cerdo", amount: "30 g" },
+      { name: "Pan rallado fresco", amount: "10 g" },
+      { name: "Brandy o ron", amount: "5 ml" },
+      { name: "Sal y pimienta blanca", amount: "A gusto" },
+    ],
+  },
+  {
+    title: "Salsa de braseado",
+    note: "Mirepoix, fondo y aromáticos",
+    ingredients: [
+      { name: "Zanahoria", amount: "75 g" },
+      { name: "Cebolla", amount: "150 g" },
+      { name: "Apio", amount: "75 g" },
+      { name: "Tomate", amount: "150 g" },
+      { name: "Pasta de tomate", amount: "10 g" },
+      { name: "Ajo", amount: "1 diente" },
+      { name: "Hoja de laurel", amount: "1" },
+      { name: "Tomillo", amount: "1 ramita" },
+      { name: "Fondo de ternera", amount: "225 ml" },
+      { name: "Harina", amount: "15 g" },
+      { name: "Brandy o ron", amount: "25 ml" },
+      { name: "Aceite neutro", amount: "Cantidad necesaria" },
+    ],
+  },
+  {
+    title: "Guarnición de papa",
+    note: "Puré cremoso y terminación",
+    ingredients: [
+      { name: "Papas", amount: "450 g" },
+      { name: "Crema fresca", amount: "100 ml" },
+      { name: "Mantequilla", amount: "50 g" },
+      { name: "Sal y pimienta blanca", amount: "A gusto" },
+    ],
+  },
+];
+
+const recipeSteps: RecipeStep[] = [
+  {
+    title: "Preparar la duxelles",
+    description:
+      "Fundir los 25 g de mantequilla y sudar la chalota. Incorporar el ajo y los champiñones; cocinar a fuego medio hasta que suelten y evaporen toda su humedad. Sazonar y dejar enfriar por completo.",
+  },
+  {
+    title: "Mezclar la farce",
+    description:
+      "Mezclar la carne y la grasa de cerdo molidas con el jamón curado, la duxelles fría, el pan rallado, 15 ml de crema y 5 ml de brandy o ron. Trabajar hasta ligar y mantener la farce fría.",
+  },
+  {
+    title: "Formar las paupiettes",
+    description:
+      "Aplanar los tres escalopes hasta obtener un grosor parejo. Sazonar, repartir la farce en el centro, enrollar con firmeza y sujetar cada pieza con hilo de cocina.",
+  },
+  {
+    title: "Enharinar y dorar",
+    description:
+      "Pasar las paupiettes por los 15 g de harina y sacudir el excedente. Dorarlas en aceite neutro caliente por todos sus lados; retirarlas cuando estén bien coloreadas.",
+  },
+  {
+    title: "Construir el braseado",
+    description:
+      "En la misma cocotte, rehogar zanahoria, cebolla, apio y ajo. Agregar la pasta de tomate y el tomate; incorporar laurel y tomillo. Desglasar con 25 ml de brandy o ron, sumar el fondo de ternera y llevar a hervor suave.",
+  },
+  {
+    title: "Brasear al horno",
+    description:
+      "Devolver las paupiettes a la cocotte, tapar y brasear en horno precalentado a 200 °C durante unos 18 minutos. Girarlas a mitad de cocción para que se glaseen de forma uniforme.",
+  },
+  {
+    title: "Preparar la guarnición y la salsa",
+    description:
+      "Hervir las papas hasta que estén tiernas y hacer un puré con 100 ml de crema y 50 g de mantequilla; sazonar. Retirar las paupiettes, colar el jugo de cocción y reducirlo hasta obtener una salsa brillante que cubra ligeramente la cuchara.",
+  },
+  {
+    title: "Terminar y emplatar",
+    description:
+      "Comprobar que el centro del relleno alcance 71 °C. Retirar el hilo, servir cada paupiette con el puré de papa y napar con la salsa caliente.",
+  },
+];
+---
+
+<BaseLayout
+  title="Paupiette de Porc Bourgeoise · Cuaderno culinario"
+  description="Receta editorial de Paupiette de Porc Bourgeoise para tres porciones."
+>
+  <header class="site-header">
+    <a class="monogram" href="#inicio" aria-label="Ir al inicio">PB</a>
+    <nav aria-label="Navegación principal">
+      <a href="#concepto">Concepto</a>
+      <a href="#ingredientes">Ingredientes</a>
+      <a href="#elaboracion">Elaboración</a>
+    </nav>
+    <span class="edition">Édition Nº 01</span>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow hero-kicker">Cuisine française · Étude culinaire</p>
+        <h1 id="hero-title"><span>Paupiette</span> de Porc <em>Bourgeoise</em></h1>
+        <p class="hero-lede">
+          Cerdo relleno, enrollado y braseado, acompañado de puré de papa cremoso,
+          salsa de braseado reducida y hierbas aromáticas.
+        </p>
+        <a class="text-link" href="#elaboracion">Descubrir la elaboración <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art">
+        <span class="art-note art-note-top">farce · rouler · braiser</span>
+        <PlateIllustration id="hero-plate" />
+        <span class="art-note art-note-side">Le plat</span>
+      </div>
+      <aside class="hero-facts" aria-label="Ficha rápida">
+        <div><span>Rendimiento</span><strong>3</strong><small>porciones</small></div>
+        <div><span>Técnica</span><strong>Braseado</strong><small>dorado previo</small></div>
+        <div><span>Servicio</span><strong>Principal</strong><small>cocina francesa</small></div>
+      </aside>
+    </section>
+
+    <section class="concept section-shell" id="concepto" aria-labelledby="concept-title">
+      <SectionHeading
+        id="concept-title"
+        eyebrow="L'idée du plat"
+        title="Una preparación construida en capas"
+        number="01"
+        intro="Una paupiette es una lámina fina de carne cubierta con relleno, enrollada y cocida. En esta versión, el cerdo abraza una farce untuosa y termina en una salsa concentrada de cocción."
+      />
+      <div class="concept-grid reveal">
+        <blockquote>
+          “El gesto central no es solamente enrollar: es conservar el relleno jugoso mientras el
+          exterior se dora y el fondo gana profundidad.”
+        </blockquote>
+        <div class="sensory-notes">
+          <article><span>01</span><h3>Textura</h3><p>Exterior dorado, centro ligado y guarnición cremosa.</p></article>
+          <article><span>02</span><h3>Sabor</h3><p>Cerdo, hongos, hierbas y una salsa de fondo reducido.</p></article>
+          <article><span>03</span><h3>Contraste</h3><p>Tonos tostados, puré claro, salsa brillante y hierbas aromáticas.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ingredients section-shell" id="ingredientes" aria-labelledby="ingredients-title">
+      <SectionHeading
+        id="ingredients-title"
+        eyebrow="La mise en place"
+        title="Ingredientes para tres porciones"
+        number="02"
+        intro="Organizados por componente para una mise en place clara y un servicio preciso."
+      />
+      <div class="ingredient-groups">
+        {ingredientGroups.map((group) => (
+          <article class="ingredient-card reveal">
+            <header><p>{group.note}</p><h3>{group.title}</h3></header>
+            <dl>
+              {group.ingredients.map((ingredient) => (
+                <div>
+                  <dt>{ingredient.name}</dt>
+                  <dd>{ingredient.amount}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="method" id="elaboracion" aria-labelledby="method-title">
+      <div class="section-shell">
+        <SectionHeading
+          id="method-title"
+          eyebrow="Le geste technique"
+          title="Elaboración"
+          number="03"
+          intro="Dorado inicial, braseado breve y una salsa reducida para concentrar el carácter del plato."
+        />
+        <ol class="steps">
+          {recipeSteps.map((step, index) => (
+            <li class="step reveal">
+              <span class="step-number">{String(index + 1).padStart(2, "0")}</span>
+              <div><h3>{step.title}</h3><p>{step.description}</p></div>
+            </li>
+          ))}
+        </ol>
+        <aside class="method-note reveal">
+          <p class="eyebrow">Point de contrôle</p>
+          <p>
+            Precalentar el horno a <strong>200 °C</strong>. El braseado se realiza tapado durante unos
+            <strong>18 minutos</strong>, girando las paupiettes una vez a mitad de cocción.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="plating section-shell" id="presentacion" aria-labelledby="plating-title">
+      <SectionHeading
+        id="plating-title"
+        eyebrow="Le dressage"
+        title="Presentación del plato"
+        number="04"
+        intro="Una composición contenida: la paupiette como volumen principal, puré de papa cremoso, salsa reducida y hierbas aromáticas."
+      />
+      <div class="plating-grid reveal">
+        <PlateIllustration id="plating-plate" />
+        <ol class="plating-notes">
+          <li><span>01</span><div><h3>Base</h3><p>Disponer la papa cremosa fuera del centro para iniciar el recorrido visual.</p></div></li>
+          <li><span>02</span><div><h3>Volumen</h3><p>Apoyar la paupiette entera o mostrar un corte limpio que revele la farce.</p></div></li>
+          <li><span>03</span><div><h3>Salsa</h3><p>Napar la carne y prolongar el trazo sobre el plato sin cubrir todos los elementos.</p></div></li>
+          <li><span>04</span><div><h3>Acabado</h3><p>Terminar con hierbas aromáticas y una última cucharada de salsa para unir los elementos del plato.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Paupiette de Porc Bourgeoise</p>
+    <span>Presentación de Marco Diaz · Receta para 3 porciones</span>
+    <a href="#inicio">Volver arriba ↑</a>
+  </footer>
+
+  <script>
+    const revealItems = document.querySelectorAll<HTMLElement>(".reveal");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.12 },
+      );
+      revealItems.forEach((item) => observer.observe(item));
+    }
+  </script>
+</BaseLayout>

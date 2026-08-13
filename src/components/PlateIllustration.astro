@@ -1,0 +1,46 @@
+---
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<figure class="plate-art" aria-labelledby={`${id}-caption`}>
+  <svg viewBox="0 0 640 640" role="img" aria-labelledby={`${id}-title ${id}-description`}>
+    <title id={`${id}-title`}>Representación de una paupiette de cerdo emplatada</title>
+    <desc id={`${id}-description`}>
+      Plato visto desde arriba con una paupiette cortada, salsa reducida, puré de papa y hierbas.
+    </desc>
+    <circle class="plate-shadow" cx="329" cy="329" r="243" />
+    <circle class="plate-rim" cx="308" cy="304" r="240" />
+    <circle class="plate-center" cx="308" cy="304" r="197" />
+    <path class="sauce" d="M157 353c41-53 58-42 93-87 34-43 74-69 134-54 55 14 105 77 69 127-27 38-83 31-122 63-48 39-139 18-174-49Z" />
+    <g class="paupiette">
+      <path d="M224 242c38-32 144-18 168 28 26 49-1 107-51 125-60 22-139-2-153-57-9-36 7-72 36-96Z" />
+      <path class="cut" d="M249 255c28-17 76-7 88 26 11 31-11 65-43 68-37 4-70-25-63-59 3-15 9-27 18-35Z" />
+      <path class="filling" d="M260 270c20-8 47 0 54 20 7 19-9 37-29 36-24-1-39-20-32-40 2-7 4-12 7-16Z" />
+      <path class="sear" d="M349 247c25 19 38 57 21 83" />
+      <path class="sear" d="M208 300c10 37 37 71 75 82" />
+    </g>
+    <g class="potatoes">
+      <path d="M139 262c4-39 53-72 87-50 32 20 28 71-4 91-35 23-87 0-83-41Z" />
+      <path d="M160 239c18 6 32 19 40 38" />
+      <path d="M149 257c24 5 42 22 52 43" />
+    </g>
+    <g class="vegetables">
+      <path d="M377 404c22-44 55-55 77-26 19 25-4 60-46 68" />
+      <path d="M398 425c29-45 66-39 68-5 1 24-24 37-54 34" />
+      <circle cx="167" cy="378" r="13" />
+      <circle cx="190" cy="394" r="10" />
+      <circle cx="149" cy="402" r="9" />
+    </g>
+    <g class="herbs">
+      <path d="M421 180c-22 28-37 58-43 91M391 227c18-6 31-16 41-31M383 246c-13-11-19-24-21-39" />
+      <ellipse cx="432" cy="190" rx="8" ry="20" transform="rotate(40 432 190)" />
+      <ellipse cx="413" cy="216" rx="7" ry="18" transform="rotate(57 413 216)" />
+      <ellipse cx="367" cy="215" rx="7" ry="17" transform="rotate(-35 367 215)" />
+    </g>
+  </svg>
+  <figcaption id={`${id}-caption`}>Propuesta de emplatado</figcaption>
+</figure>
